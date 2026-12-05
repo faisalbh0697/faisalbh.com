@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #111827;
+  --mark: #fff59d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--mark);
+  color: #111827;
+}
+
+.mark {
+  background: linear-gradient(180deg, transparent 48%, var(--mark) 48%);
+  padding: 0 0.12em;
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-[720px] px-5 sm:px-6;
+  }
+
+  .cta-btn {
+    @apply relative inline-flex w-full max-w-xl items-center justify-center gap-3 rounded-xl bg-gradient-to-b from-brand-green to-brand-green-dark px-6 py-4 text-center text-[15px] font-extrabold uppercase tracking-wide text-white shadow-cta transition duration-200 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green sm:text-base;
+  }
+}
