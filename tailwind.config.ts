@@ -23,9 +23,28 @@ export default {
           invite: "#eefaf3",
           "invite-border": "#b7e4c7",
         },
+        ac: {
+          red: "#e53935",
+          "red-dark": "#c62828",
+          ink: "#050505",
+          card: "#111111",
+          line: "rgba(255,255,255,0.1)",
+        },
+        ws: {
+          gold: "#b8955a",
+          "gold-light": "#d4b47a",
+          "gold-dark": "#9a7a45",
+          ink: "#1d1b16",
+          mute: "#5c574c",
+          cream: "#fbf8f1",
+          sand: "#f4eedf",
+          card: "#ffffff",
+          dark: "#000000",
+        },
       },
       fontFamily: {
         sans: ["var(--font-plus-jakarta)", "system-ui", "sans-serif"],
+        poppins: ["var(--font-poppins)", "Poppins", "Arial", "sans-serif"],
       },
       boxShadow: {
         cta: "0 8px 24px rgba(61, 181, 74, 0.35)",

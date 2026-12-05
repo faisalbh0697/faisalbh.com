@@ -37,4 +37,106 @@ body {
   .cta-btn {
     @apply relative inline-flex w-full max-w-xl items-center justify-center gap-3 rounded-xl bg-gradient-to-b from-brand-green to-brand-green-dark px-6 py-4 text-center text-[15px] font-extrabold uppercase tracking-wide text-white shadow-cta transition duration-200 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green sm:text-base;
   }
+
+  .ac-shell {
+    @apply mx-auto w-full max-w-[720px] px-5 sm:px-6;
+  }
+
+  .ac-btn {
+    @apply inline-flex items-center justify-center rounded-full bg-gradient-to-b from-ac-red to-ac-red-dark px-6 py-3 text-sm font-bold text-white shadow-[0_0_28px_rgba(229,57,53,0.35)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ac-red;
+  }
+
+  .ac-mark {
+    @apply rounded-md bg-ac-red px-1.5 py-0.5 text-white;
+  }
+
+  .ac-card {
+    @apply rounded-2xl border border-white/10 bg-ac-card;
+  }
+
+  .ac-eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.16em] text-ac-red;
+  }
+
+  .ws-shell {
+    @apply mx-auto w-full max-w-[1120px] px-6;
+  }
+
+  .ws-btn {
+    @apply inline-flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-ws-gold-light to-ws-gold-dark px-7 py-[18px] text-center text-lg font-semibold leading-tight text-[#141210] shadow-[0_10px_30px_rgba(0,0,0,0.18)] transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-gold sm:w-auto sm:px-[60px] sm:py-[22px] sm:text-xl;
+  }
+
+  .ws-mark {
+    @apply text-ws-gold;
+  }
+
+  .ws-card-light {
+    @apply rounded-[22px] border border-[#ece8dd] bg-white shadow-[0_18px_50px_rgba(29,27,22,0.08)];
+  }
+
+  .ws-card-dark {
+    @apply rounded-[22px] border border-white/10 bg-[#111111];
+  }
+
+  .ws-sec {
+    @apply py-16 sm:py-24;
+  }
+
+  .ws-eyebrow {
+    @apply text-[13px] font-bold uppercase tracking-[0.16em] text-ws-gold;
+  }
+
+  .ws-h1 {
+    @apply text-[clamp(1.75rem,6.3vw,3.5rem)] font-extrabold leading-[1.1] tracking-[-0.02em];
+  }
+
+  .ws-h2 {
+    @apply text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-ws-ink sm:text-[44px];
+  }
+
+  .ws-h3 {
+    @apply text-[21px] font-bold leading-[1.2] tracking-[-0.02em] text-ws-ink sm:text-2xl;
+  }
+
+  .ws-sub {
+    @apply text-base leading-[1.6] text-ws-mute sm:text-lg;
+  }
+
+  .ws-body {
+    @apply text-[16px] leading-[1.65] text-[#3a362d] sm:text-[17px];
+  }
+
+  .ws-fine {
+    @apply text-[13px] italic leading-[1.6] text-[#8a8475];
+  }
+
+  .ws-bar {
+    @apply bg-[#0B0B0C] px-4 py-3.5 text-center text-[11px] font-semibold uppercase leading-normal tracking-[0.1em] text-white sm:text-[13px] sm:tracking-[0.14em];
+  }
+}
+
+.workshop-theme {
+  background-color: #fbf8f1;
+  color: #1d1b16;
+  font-family: var(--font-poppins), Poppins, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.workshop-theme h1,
+.workshop-theme h2,
+.workshop-theme h3,
+.workshop-theme p,
+.workshop-theme ul {
+  margin: 0;
+  padding: 0;
+}
+
+.consult-theme {
+  background-color: #050505;
+  color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(229, 57, 53, 0.18), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
 }
