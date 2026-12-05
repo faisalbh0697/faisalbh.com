@@ -131,9 +131,9 @@ export default function HomePage() {
           </p>
 
           <h1 className="mt-4 text-balance text-[1.85rem] font-extrabold leading-[1.18] tracking-tight text-brand-ink sm:text-4xl sm:leading-[1.15] md:text-[2.65rem]">
-            How I Help Ecommerce Brands Unlock{" "}
-            <span className="mark">Predictable Growth</span> With a Clear{" "}
-            <span className="mark">Roadmap</span>
+            Get Your Free Personalized{" "}
+            <span className="mark">E-commerce Growth Roadmap</span>
+            ...in under 30 seconds.
           </h1>
 
           <p className="mt-4 text-base font-semibold text-brand-ink sm:text-lg">
