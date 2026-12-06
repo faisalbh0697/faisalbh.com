@@ -200,3 +200,9 @@ export const niches = [
   "Education",
   "Food & Beverage",
 ] as const;
+
+export const heroTrust = [
+  { value: "60 min", label: "1:1 Google Meet" },
+  { value: "Faisal BH", label: "Runs every session" },
+  { value: "48 hours", label: "Written plan delivered" },
+] as const;

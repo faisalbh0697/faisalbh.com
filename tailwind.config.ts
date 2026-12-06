@@ -44,7 +44,13 @@ export default {
       },
       fontFamily: {
         sans: ["var(--font-plus-jakarta)", "system-ui", "sans-serif"],
-        poppins: ["var(--font-poppins)", "Poppins", "Arial", "sans-serif"],
+        interDisplay: [
+          "var(--font-inter-display)",
+          "Inter Display",
+          "Inter",
+          "Arial",
+          "sans-serif",
+        ],
       },
       boxShadow: {
         cta: "0 8px 24px rgba(61, 181, 74, 0.35)",

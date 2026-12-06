@@ -6,6 +6,7 @@ import {
   consultationConfig,
   consultationFaqs,
   forYou,
+  heroTrust,
   niches,
   notForYou,
   painPoints,
@@ -123,9 +124,17 @@ export default function ConsultationPage() {
           </div>
 
           <div className="mt-8 flex flex-col items-center gap-3">
-            <a href="#book" className="ac-btn min-w-[260px] px-8 py-4 text-base">
-              {consultationConfig.duration} Session{" "}
+            <a
+              href="#packages"
+              className="ac-btn min-w-[280px] gap-3 px-8 py-4 text-base"
+            >
+              <span className="text-xs font-bold uppercase tracking-wider opacity-90">
+                {consultationConfig.duration} session
+              </span>
               <span className="text-lg">{consultationConfig.priceSingle}</span>
+            </a>
+            <a href="#book" className="text-sm font-semibold text-white underline-offset-4 hover:underline">
+              Book your session
             </a>
             <p className="text-sm text-white/55">
               Or the 3-session Growth Roadmap:{" "}
@@ -133,15 +142,41 @@ export default function ConsultationPage() {
                 {consultationConfig.priceRoadmap}
               </strong>
             </p>
-            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-white/50">
-              <span>60 min 1:1 Google Meet</span>
-              <span>Run by Faisal BH</span>
-              <span>Written plan within 48 hours</span>
+            <div className="mt-4 grid w-full max-w-lg grid-cols-3 gap-2 sm:gap-3">
+              {heroTrust.map((item) => (
+                <div
+                  key={item.value}
+                  className="rounded-xl border border-white/10 bg-white/5 px-2 py-3 text-center"
+                >
+                  <p className="text-sm font-extrabold text-white sm:text-base">
+                    {item.value}
+                  </p>
+                  <p className="mt-1 text-[10px] leading-snug text-white/50 sm:text-xs">
+                    {item.label}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="ac-shell pb-16">
+        <section className="border-y border-white/5 bg-white/[0.02] py-10">
+          <div className="ac-shell">
+            <SectionLabel>Brands We&apos;ve Worked With</SectionLabel>
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
+              {niches.map((niche) => (
+                <span
+                  key={niche}
+                  className="rounded-full border border-white/10 bg-black/40 px-3.5 py-1.5 text-xs font-medium text-white/65"
+                >
+                  {niche}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ac-shell pb-16 pt-16">
           <SectionLabel>Sound Familiar?</SectionLabel>
           <h2 className="mt-3 max-w-2xl text-2xl font-extrabold leading-snug text-white sm:text-3xl">
             Ads are running. Orders are coming. But…{" "}
@@ -402,7 +437,7 @@ export default function ConsultationPage() {
         </section>
 
         <section className="ac-shell pb-16">
-          <SectionLabel>The Method</SectionLabel>
+          <SectionLabel>The Method Behind Every Session</SectionLabel>
           <h2 className="mt-3 text-2xl font-extrabold text-white sm:text-3xl">
             We don’t just look at ads. We look at the{" "}
             <span className="ac-mark">full profit engine</span>.

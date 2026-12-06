@@ -1,14 +1,39 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import { workshopConfig } from "@/lib/workshop";
 import { siteConfig } from "@/lib/site";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
+const interDisplay = localFont({
+  src: [
+    {
+      path: "../../../public/fonts/inter-display/InterDisplay-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/inter-display/InterDisplay-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/inter-display/InterDisplay-SemiBold.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/inter-display/InterDisplay-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/inter-display/InterDisplay-ExtraBold.woff2",
+      weight: "800",
+      style: "normal",
+    },
+  ],
+  variable: "--font-inter-display",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -43,6 +68,6 @@ export default function GrowthHighLevelLayout({
   children: ReactNode;
 }>) {
   return (
-    <div className={`${poppins.variable} workshop-theme`}>{children}</div>
+    <div className={`${interDisplay.variable} workshop-theme`}>{children}</div>
   );
 }

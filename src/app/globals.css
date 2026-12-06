@@ -118,7 +118,7 @@ body {
 .workshop-theme {
   background-color: #fbf8f1;
   color: #1d1b16;
-  font-family: var(--font-poppins), Poppins, Arial, sans-serif;
+  font-family: var(--font-inter-display), "Inter Display", Inter, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
