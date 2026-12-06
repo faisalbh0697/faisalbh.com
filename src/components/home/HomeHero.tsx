@@ -49,7 +49,7 @@ export function HomeHero() {
       {/* Layer 4: copy lives only in the black floor (from ~72%) */}
       <div className="stage-hero-content">
         <p className="stage-hero-partner">
-          Business Consultant | Growth Architect
+          BUSINESS CONSULTANT | GROWTH ARCHITECT
         </p>
 
         <h1 className="stage-hero-title">
