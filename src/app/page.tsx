@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { HomeHero } from "@/components/home/HomeHero";
 import { MeetSection } from "@/components/home/MeetSection";
@@ -5,52 +6,66 @@ import { ConsultancySection } from "@/components/home/ConsultancySection";
 import { HomeFaq } from "@/components/home/HomeFaq";
 import { ClosingSection } from "@/components/home/ClosingSection";
 import { homeFaqs, siteConfig } from "@/lib/site";
+import {
+  buildBreadcrumbList,
+  buildFaqPage,
+  buildOrganization,
+  buildPerson,
+  buildProfessionalService,
+  buildWebPage,
+  buildWebSite,
+  toJsonLd,
+} from "@/lib/seo";
 
-function JsonLd() {
-  const graph = {
-    "@context": "https://schema.org",
-    "@graph": [
+export const metadata: Metadata = {
+  title: {
+    absolute: siteConfig.title,
+  },
+  description: siteConfig.description,
+  keywords: [...siteConfig.keywords],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: siteConfig.domain,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
+    locale: siteConfig.locale,
+    images: [
       {
-        "@type": "WebSite",
-        "@id": `${siteConfig.domain}/#website`,
-        url: siteConfig.domain,
-        name: siteConfig.name,
-        description: siteConfig.description,
-        publisher: { "@id": `${siteConfig.domain}/#person` },
-        inLanguage: "en-US",
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${siteConfig.domain}/#webpage`,
-        url: siteConfig.domain,
-        name: siteConfig.title,
-        isPartOf: { "@id": `${siteConfig.domain}/#website` },
-        about: { "@id": `${siteConfig.domain}/#person` },
-        description: siteConfig.description,
-        inLanguage: "en-US",
-      },
-      {
-        "@type": "Person",
-        "@id": `${siteConfig.domain}/#person`,
-        name: siteConfig.author,
-        url: siteConfig.domain,
-        email: siteConfig.email,
-        jobTitle: "Ecommerce Growth Strategist",
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${siteConfig.domain}/#faq`,
-        mainEntity: homeFaqs.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
+        url: siteConfig.ogImage,
+        width: 1400,
+        height: 787,
+        alt: `${siteConfig.name} — ecommerce growth systems`,
       },
     ],
-  };
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    creator: siteConfig.twitter,
+    images: [siteConfig.ogImage],
+  },
+};
+
+function JsonLd() {
+  const graph = toJsonLd([
+    buildOrganization(),
+    buildPerson(),
+    buildWebSite(),
+    buildWebPage({
+      path: "/",
+      title: siteConfig.title,
+      description: siteConfig.description,
+      image: siteConfig.ogImage,
+    }),
+    buildProfessionalService(),
+    buildBreadcrumbList([{ name: "Home", path: "/" }]),
+    buildFaqPage(homeFaqs, "/"),
+  ]);
 
   return (
     <script

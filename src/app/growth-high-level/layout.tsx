@@ -41,6 +41,16 @@ export const metadata: Metadata = {
     absolute: workshopConfig.title,
   },
   description: workshopConfig.description,
+  keywords: [
+    "Growth High Level",
+    "90 day growth program",
+    "ecommerce implementation",
+    "1-on-1 growth coach Bangladesh",
+    "offer rebuild",
+    "growth systems automation",
+    "Faisal BH program",
+    ...siteConfig.keywords,
+  ],
   alternates: {
     canonical: workshopConfig.path,
   },
@@ -50,15 +60,33 @@ export const metadata: Metadata = {
     title: workshopConfig.title,
     description: workshopConfig.description,
     siteName: siteConfig.name,
+    locale: siteConfig.locale,
+    images: [
+      {
+        url: "/images/ghl-cover.jpg",
+        width: 1400,
+        height: 787,
+        alt: "Growth High Level 90-day program with Faisal BH",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: workshopConfig.title,
     description: workshopConfig.description,
+    creator: siteConfig.twitter,
+    images: ["/images/ghl-cover.jpg"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 

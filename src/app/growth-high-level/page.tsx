@@ -21,42 +21,74 @@ import {
   workshopFaqs,
 } from "@/lib/workshop";
 import { siteConfig } from "@/lib/site";
+import {
+  absoluteUrl,
+  buildBreadcrumbList,
+  buildFaqPage,
+  buildOrganization,
+  buildPerson,
+  buildWebPage,
+  buildWebSite,
+  personId,
+  toJsonLd,
+} from "@/lib/seo";
 
 function JsonLd() {
-  const graph = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": `${siteConfig.domain}${workshopConfig.path}/#webpage`,
-        url: `${siteConfig.domain}${workshopConfig.path}`,
-        name: workshopConfig.title,
-        description: workshopConfig.description,
-        inLanguage: "en-US",
-      },
-      {
-        "@type": "Service",
+  const graph = toJsonLd([
+    buildOrganization(),
+    buildPerson(),
+    buildWebSite(),
+    buildWebPage({
+      path: workshopConfig.path,
+      title: workshopConfig.title,
+      description: workshopConfig.description,
+      image: "/images/ghl-cover.jpg",
+    }),
+    buildBreadcrumbList([
+      { name: "Home", path: "/" },
+      { name: workshopConfig.name, path: workshopConfig.path },
+    ]),
+    {
+      "@type": "Service",
+      "@id": `${absoluteUrl(workshopConfig.path)}/#service`,
+      name: workshopConfig.name,
+      description: workshopConfig.description,
+      url: absoluteUrl(workshopConfig.path),
+      provider: { "@id": personId() },
+      serviceType: "90-day ecommerce growth implementation",
+      areaServed: [
+        { "@type": "Country", name: "Bangladesh" },
+        { "@type": "Place", name: "Worldwide" },
+      ],
+      offers: {
+        "@type": "Offer",
         name: workshopConfig.name,
-        description: workshopConfig.description,
-        provider: { "@type": "Person", name: siteConfig.author },
-        areaServed: "Worldwide",
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "BDT",
-          description: `${workshopConfig.price} ${workshopConfig.priceNote}`,
-          availability: "https://schema.org/LimitedAvailability",
-        },
+        priceCurrency: "BDT",
+        description: `${workshopConfig.price} ${workshopConfig.priceNote}`,
+        availability: "https://schema.org/LimitedAvailability",
+        url: absoluteUrl(workshopConfig.path),
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: workshopFaqs.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: { "@type": "Answer", text: item.answer },
-        })),
+    },
+    {
+      "@type": "Course",
+      "@id": `${absoluteUrl(workshopConfig.path)}/#course`,
+      name: workshopConfig.name,
+      description: workshopConfig.description,
+      provider: { "@id": personId() },
+      educationalLevel: "Professional",
+      timeRequired: "P90D",
+      inLanguage: "en",
+      isAccessibleForFree: false,
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "BDT",
+        description: `${workshopConfig.price} ${workshopConfig.priceNote}`,
+        availability: "https://schema.org/LimitedAvailability",
+        url: absoluteUrl(workshopConfig.path),
       },
-    ],
-  };
+    },
+    buildFaqPage(workshopFaqs, workshopConfig.path),
+  ]);
 
   return (
     <script

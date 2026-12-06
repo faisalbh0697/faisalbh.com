@@ -19,18 +19,10 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  authors: [{ name: siteConfig.author, url: siteConfig.domain }],
-  creator: siteConfig.author,
-  publisher: siteConfig.author,
-  keywords: [
-    "ecommerce growth roadmap",
-    "ecommerce marketing",
-    "online store growth",
-    "Shopify growth",
-    "ecommerce conversion",
-    "free ecommerce guide",
-    "Faisal BH",
-  ],
+  authors: [{ name: siteConfig.fullName, url: siteConfig.domain }],
+  creator: siteConfig.fullName,
+  publisher: siteConfig.name,
+  keywords: [...siteConfig.keywords],
   alternates: {
     canonical: "/",
   },
@@ -41,12 +33,21 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     siteName: siteConfig.name,
     locale: siteConfig.locale,
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1400,
+        height: 787,
+        alt: `${siteConfig.name} — ecommerce growth systems`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
     creator: siteConfig.twitter,
+    images: [siteConfig.ogImage],
   },
   robots: {
     index: true,
@@ -60,10 +61,18 @@ export const metadata: Metadata = {
     },
   },
   category: "marketing",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#3D10FF" },
+  ],
   width: "device-width",
   initialScale: 1,
 };

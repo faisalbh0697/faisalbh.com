@@ -19,56 +19,66 @@ import {
   walkAway,
 } from "@/lib/consultation";
 import { siteConfig } from "@/lib/site";
+import {
+  absoluteUrl,
+  buildBreadcrumbList,
+  buildFaqPage,
+  buildOrganization,
+  buildPerson,
+  buildWebPage,
+  buildWebSite,
+  personId,
+  toJsonLd,
+} from "@/lib/seo";
 
 function JsonLd() {
-  const graph = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": `${siteConfig.domain}/consultation/#webpage`,
-        url: `${siteConfig.domain}/consultation`,
-        name: consultationConfig.title,
-        description: consultationConfig.description,
-        isPartOf: { "@id": `${siteConfig.domain}/#website` },
-        inLanguage: "en-US",
-      },
-      {
-        "@type": "Service",
-        name: "1:1 Growth Consultation",
-        provider: {
-          "@type": "Person",
-          name: siteConfig.author,
-          url: siteConfig.domain,
+  const graph = toJsonLd([
+    buildOrganization(),
+    buildPerson(),
+    buildWebSite(),
+    buildWebPage({
+      path: consultationConfig.path,
+      title: consultationConfig.title,
+      description: consultationConfig.description,
+      image: "/images/consult-cover.jpg",
+    }),
+    buildBreadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "1:1 Growth Consultation", path: consultationConfig.path },
+    ]),
+    {
+      "@type": "Service",
+      "@id": `${absoluteUrl(consultationConfig.path)}/#service`,
+      name: "1:1 Growth Consultation",
+      description: consultationConfig.description,
+      url: absoluteUrl(consultationConfig.path),
+      provider: { "@id": personId() },
+      serviceType: "Ecommerce growth consultation",
+      areaServed: [
+        { "@type": "Country", name: "Bangladesh" },
+        { "@type": "Place", name: "Worldwide" },
+      ],
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Single Session",
+          price: "4900",
+          priceCurrency: "BDT",
+          availability: "https://schema.org/InStock",
+          url: absoluteUrl(consultationConfig.path),
         },
-        offers: [
-          {
-            "@type": "Offer",
-            name: "Single Session",
-            price: "4900",
-            priceCurrency: "BDT",
-          },
-          {
-            "@type": "Offer",
-            name: "Growth Roadmap",
-            price: "12900",
-            priceCurrency: "BDT",
-          },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: consultationFaqs.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
-      },
-    ],
-  };
+        {
+          "@type": "Offer",
+          name: "Growth Roadmap",
+          price: "12900",
+          priceCurrency: "BDT",
+          availability: "https://schema.org/InStock",
+          url: absoluteUrl(consultationConfig.path),
+        },
+      ],
+    },
+    buildFaqPage(consultationFaqs, consultationConfig.path),
+  ]);
 
   return (
     <script
