@@ -1,16 +1,43 @@
 export const siteConfig = {
   name: "Faisal BH",
   domain: "https://faisalbh.com",
-  title:
-    "Free Ecommerce Growth Roadmap | Scale Your Online Store | Faisal BH",
+  title: "Faisal BH | Ecommerce Growth Strategist",
   description:
-    "Get the free Ecommerce Growth Roadmap — the exact step-by-step plan to grow traffic, convert more buyers, and scale revenue without guesswork. Instant access. No spam.",
+    "Faisal BH helps ecommerce founders grow traffic, convert more buyers, and scale revenue with clear systems — workshops, consultations, and high-level growth strategy.",
   offerName: "Ecommerce Growth Roadmap",
   author: "Faisal BH",
   email: "hello@faisalbh.com",
   locale: "en_US",
   twitter: "@faisalbh",
 } as const;
+
+export const homeFaqs = [
+  {
+    question: "Who is Faisal BH?",
+    answer:
+      "Faisal BH is an ecommerce strategist and educator who helps online brands grow with clear systems for traffic, conversion, and retention — without random tactics or fluff.",
+  },
+  {
+    question: "How did Faisal BH get started?",
+    answer:
+      "He started in the trenches of online commerce, learning what actually moves revenue when budgets are tight. That operator experience now shapes every roadmap, workshop, and consultation he runs.",
+  },
+  {
+    question: "What does Faisal help with?",
+    answer:
+      "Getting high-intent traffic, converting more of it into buyers, and retaining customers so growth compounds — through a free roadmap, workshops, 1:1 consultations, and deeper implementation programs.",
+  },
+  {
+    question: "What is the free Ecommerce Growth Roadmap?",
+    answer:
+      "A step-by-step plan you can get in under 30 seconds. It maps the path from traffic to revenue with no hidden fees to access the free resource.",
+  },
+  {
+    question: "How can I work with Faisal?",
+    answer:
+      "Start with the free roadmap, join a workshop, book a private consultation, or apply for Growth High-Level if you want hands-on implementation. Pick the depth that fits where your brand is today.",
+  },
+] as const;
 
 export const faqItems = [
   {
