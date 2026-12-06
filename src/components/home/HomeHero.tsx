@@ -48,21 +48,12 @@ export function HomeHero() {
 
       {/* Layer 4: copy lives only in the black floor (from ~72%) */}
       <div className="stage-hero-content">
-        <div className="stage-hero-logo-row">
-          <span className="stage-hero-brand">
-            <span className="stage-hero-logo-mark" aria-hidden>
-              F
-            </span>
-            <span className="stage-hero-logo-text">FAISAL BH</span>
-          </span>
-          <span className="stage-hero-logo-divider" aria-hidden>
-            |
-          </span>
-          <span className="stage-hero-partner">GROWTH SYSTEMS</span>
-        </div>
+        <p className="stage-hero-partner">
+          Business Consultant | Growth Architect
+        </p>
 
         <h1 className="stage-hero-title">
-          Build an ecommerce brand that actually scales.
+          Helping business owners scale by building their growth systems
         </h1>
 
         <p className="stage-hero-sub">
