@@ -12,7 +12,7 @@ export const siteRoutes = [
     changeFrequency: "weekly" as const,
     title: siteConfig.title,
     description: siteConfig.description,
-    image: "/images/stage-background.jpg",
+    image: siteConfig.ogImage,
   },
   {
     path: "/consultation",
@@ -127,13 +127,20 @@ export function buildWebPage({
   title,
   description,
   image,
+  imageWidth,
+  imageHeight,
+  imageAlt,
 }: {
   path: string;
   title: string;
   description: string;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
 }) {
   const url = absoluteUrl(path);
+  const imageUrl = image ? absoluteUrl(image) : undefined;
   return {
     "@type": "WebPage",
     "@id": `${url}/#webpage`,
@@ -142,10 +149,14 @@ export function buildWebPage({
     description,
     isPartOf: { "@id": websiteId() },
     about: { "@id": personId() },
-    primaryImageOfPage: image
+    image: imageUrl,
+    primaryImageOfPage: imageUrl
       ? {
           "@type": "ImageObject",
-          url: absoluteUrl(image),
+          url: imageUrl,
+          width: imageWidth,
+          height: imageHeight,
+          caption: imageAlt,
         }
       : undefined,
     inLanguage: "en-US",

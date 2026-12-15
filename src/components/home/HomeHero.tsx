@@ -25,7 +25,7 @@ export function HomeHero() {
       </div>
 
       {/* Layer 2: cutout portrait — top ~19%, height ~58% like Monetise */}
-      <div className="stage-hero-portrait" aria-hidden>
+      <div className="stage-hero-portrait">
         <picture>
           <source
             type="image/webp"
@@ -33,8 +33,8 @@ export function HomeHero() {
           />
           <img
             src={`/images/faisal-portrait.png?${CACHE}`}
-            alt=""
-            width={1850}
+            alt="Faisal BH standing on a neon stage"
+            width={1591}
             height={1961}
             fetchPriority="high"
             decoding="async"

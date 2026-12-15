@@ -36,9 +36,10 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.ogImage,
-        width: 1400,
-        height: 787,
-        alt: `${siteConfig.name} — ecommerce growth systems`,
+        width: siteConfig.ogImageWidth,
+        height: siteConfig.ogImageHeight,
+        alt: siteConfig.ogImageAlt,
+        type: "image/jpeg",
       },
     ],
   },

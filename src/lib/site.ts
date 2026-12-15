@@ -11,7 +11,10 @@ export const siteConfig = {
   email: "hello@faisalbh.com",
   locale: "en_US",
   twitter: "@faisalbh",
-  ogImage: "/images/stage-background.jpg",
+  ogImage: "/images/og-home.jpg",
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: "Faisal BH standing on a neon stage",
   sameAs: [
     "https://x.com/faisalbh",
     "https://twitter.com/faisalbh",
